@@ -7,7 +7,7 @@
         <!-- Status Pill -->
         <div class="hero-status-pill mb-4">
           <span class="status-pulse-dot"></span>
-          <span class="status-pill-text">Available for Full-Stack &amp; Backend Opportunities</span>
+          <span class="status-pill-text"><span class="d-none d-sm-inline">Available for </span>Full-Stack &amp; Backend Opportunities</span>
         </div>
 
         <!-- Headline -->
@@ -24,7 +24,7 @@
         </p>
 
         <!-- CTA Buttons -->
-        <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+        <div class="hero-cta-group d-flex flex-wrap align-items-center gap-3 mb-4">
           <!-- Primary CTA Button -->
           <a href="#projects" class="apple-btn-primary">
             <span>View Projects ↓</span>
@@ -35,8 +35,13 @@
             <span>Contact Me &rarr;</span>
           </a>
 
+          <!-- Resume PDF -->
+          <a href="resume.pdf" target="_blank" class="apple-btn-secondary">
+            <span>Resume ↗</span>
+          </a>
+
           <!-- Copy Email Pill Button -->
-          <button class="apple-btn-secondary" (click)="copyEmail()" [attr.aria-label]="isEmailCopied ? 'Email Copied' : 'Copy Email'">
+          <button class="apple-btn-secondary hero-email-btn" (click)="copyEmail()" [attr.aria-label]="isEmailCopied ? 'Email Copied' : 'Copy Email'">
             <svg *ngIf="!isEmailCopied" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -44,17 +49,12 @@
             <svg *ngIf="isEmailCopied" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4FD1C5" stroke-width="2.5">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span>{{ isEmailCopied ? 'Email Copied!' : 'kannansurendar70@gmail.com' }}</span>
+            <span class="email-btn-text">{{ isEmailCopied ? 'Email Copied!' : 'kannansurendar70@gmail.com' }}</span>
           </button>
-
-          <!-- Resume PDF -->
-          <a href="resume.pdf" target="_blank" class="apple-btn-secondary">
-            <span>Resume ↗</span>
-          </a>
         </div>
 
         <!-- Interactive View Switcher -->
-        <div class="d-flex align-items-center gap-2 mb-4">
+        <div class="hero-view-switcher-wrapper d-flex flex-wrap align-items-center gap-2 mb-4">
           <span class="small fw-semibold me-1" style="color: #9BA7B4;">Switch View:</span>
           <div class="segmented-control p-1 rounded-pill d-inline-flex">
             <button 
@@ -67,7 +67,7 @@
               class="seg-btn" 
               [class.active]="heroViewMode === 'architecture'" 
               (click)="setViewMode('architecture')">
-              ⚡ Interactive Architecture
+              ⚡ Architecture Console
             </button>
           </div>
         </div>
@@ -89,7 +89,9 @@
           <!-- View 1: Portrait Card with Floating Badges -->
           <div class="portrait-wrapper apple-card text-center" *ngIf="heroViewMode === 'portrait'">
             <div class="portrait-avatar-container">
-              <img src="Surendar.jpg" alt="Surendar Kannan" class="portrait-img">
+              <div class="portrait-img-frame">
+                <img src="Surendar.jpg" alt="Surendar Kannan" class="portrait-img">
+              </div>
 
               <!-- Floating Pill 1: Location -->
               <div class="floating-chip chip-location">

@@ -130,20 +130,33 @@
   justify-content: center;
 }
 
-.portrait-img {
+.portrait-img-frame {
   width: 270px;
   height: 270px;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  object-position: center 20%;
   border-radius: 50% !important;
+  overflow: hidden !important;
   border: 3px solid #262D36;
   box-shadow: 0 0 0 5px #1F2630, 0 16px 36px rgba(0, 0, 0, 0.45);
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  background-color: #1F2630;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 50% !important;
+  transform: scale(1.12);
   display: block;
 }
 
-.portrait-wrapper:hover .portrait-img {
+.portrait-wrapper:hover .portrait-img-frame {
   transform: scale(1.02);
   border-color: #4FD1C5;
   box-shadow: 0 0 0 5px rgba(79, 209, 197, 0.25), 0 20px 40px rgba(0, 0, 0, 0.55);
@@ -318,48 +331,170 @@
 /* Responsive */
 @media (max-width: 991px) {
   .apple-hero-section {
-    padding-top: 90px;
+    padding-top: 88px;
+    padding-bottom: 48px;
     text-align: center;
   }
   .hero-lead {
     margin-left: auto;
     margin-right: auto;
   }
-  .d-flex.flex-wrap.align-items-center.gap-3.mb-4 {
+  .hero-cta-group {
     justify-content: center;
+  }
+  .hero-view-switcher-wrapper {
+    justify-content: center !important;
   }
   .hero-specs-row {
     justify-content: center;
   }
   .chip-location {
-    right: -10px;
+    right: 0px;
   }
   .chip-metric {
-    left: -10px;
+    left: 0px;
   }
 }
 
 @media (max-width: 576px) {
+  .apple-hero-section {
+    padding-top: 80px;
+    padding-bottom: 36px;
+  }
+
   .hero-title {
-    font-size: 2.2rem;
+    font-size: clamp(2rem, 8vw, 2.6rem);
   }
+
+  .hero-tagline {
+    font-size: 1.15rem;
+  }
+
+  .hero-lead {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .hero-status-pill {
+    padding: 5px 12px;
+    max-width: 100%;
+  }
+
+  .status-pill-text {
+    font-size: 0.74rem;
+  }
+
+  /* 2-column mobile CTA grid */
+  .hero-cta-group {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  .hero-cta-group a,
+  .hero-cta-group button {
+    width: 100% !important;
+    text-align: center;
+    justify-content: center;
+    padding: 10px 8px !important;
+    font-size: 0.85rem !important;
+    margin: 0 !important;
+  }
+
+  .hero-email-btn {
+    grid-column: span 2;
+  }
+
+  .email-btn-text {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  /* Mobile view switcher */
+  .hero-view-switcher-wrapper {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    width: 100%;
+  }
+
+  .hero-view-switcher-wrapper > span {
+    text-align: center;
+    font-size: 0.78rem;
+  }
+
+  .segmented-control {
+    display: flex !important;
+    width: 100% !important;
+    border-radius: 10px !important;
+  }
+
+  .seg-btn {
+    flex: 1 1 50%;
+    text-align: center;
+    padding: 7px 6px !important;
+    font-size: 0.75rem !important;
+    white-space: nowrap;
+  }
+
+  /* Portrait mobile sizing with zero horizontal overflow */
+  .portrait-wrapper {
+    max-width: 100% !important;
+    padding: 20px 12px 14px !important;
+    border-radius: 12px;
+  }
+
   .portrait-avatar-container {
-    width: 220px;
-    height: 220px;
-    margin: 8px auto 14px;
+    width: 210px !important;
+    height: 210px !important;
+    margin: 6px auto 14px !important;
   }
+
+  .portrait-img-frame {
+    width: 210px !important;
+    height: 210px !important;
+  }
+
   .portrait-img {
-    width: 220px;
-    height: 220px;
+    width: 100%;
+    height: 100%;
   }
+
   .chip-location {
-    top: -6px;
-    right: -10px;
-    padding: 6px 10px;
+    top: -4px !important;
+    right: 0px !important;
+    padding: 5px 10px !important;
   }
+
+  .chip-location .chip-text {
+    font-size: 0.75rem !important;
+  }
+
   .chip-metric {
-    bottom: -6px;
-    left: -10px;
-    padding: 6px 10px;
+    bottom: -4px !important;
+    left: 0px !important;
+    padding: 5px 10px !important;
+  }
+
+  .chip-metric-title {
+    font-size: 0.75rem !important;
+  }
+
+  .chip-metric-sub {
+    font-size: 0.68rem !important;
+  }
+
+  /* Architecture wrapper on mobile */
+  .architecture-wrapper {
+    max-width: 100% !important;
+    padding: 1rem !important;
+  }
+
+  .active-node-panel, .api-tester-panel {
+    padding: 0.85rem !important;
   }
 }

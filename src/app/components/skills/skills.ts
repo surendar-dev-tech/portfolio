@@ -44,7 +44,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Core language for enterprise microservices, OOP design patterns, Streams API, Records, and multithreading.',
-          linkedProjects: ['JobOptima', 'Enterprise CRM (MySaleza)', 'Pico United']
+          linkedProjects: ['JobOptima', 'Enterprise CRM (MySaleza)', 'UnitedCloths']
         },
         {
           name: 'Spring Boot 3.x',
@@ -52,7 +52,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Architected microservices, REST controllers, dependency injection, and auto-configuration on Spring Boot 3.',
-          linkedProjects: ['JobOptima', 'Enterprise CRM (MySaleza)', 'MyShop & Urban Bloom']
+          linkedProjects: ['JobOptima', 'Enterprise CRM (MySaleza)', 'MyShop POS', 'Urbanbloom']
         },
         {
           name: 'Spring Cloud Gateway',
@@ -60,7 +60,7 @@ export class Skills {
           proficiency: 'Proficient',
           years: '1+ Years',
           usageDescription: 'Configured API Gateway routing, request rate-limiting, CORS policies, and centralized auth filtering.',
-          linkedProjects: ['Enterprise CRM (MySaleza)', 'Pico United']
+          linkedProjects: ['Enterprise CRM (MySaleza)', 'UnitedCloths']
         },
         {
           name: 'Spring Security 6',
@@ -84,7 +84,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Designed 50+ REST endpoints adhering to idempotent HTTP verbs, status code contracts, and JSON standards.',
-          linkedProjects: ['JobOptima', 'Enterprise CRM (MySaleza)', 'MyShop & Urban Bloom']
+          linkedProjects: ['JobOptima', 'Enterprise CRM (MySaleza)', 'MyShop POS', 'Urbanbloom']
         },
         {
           name: 'RabbitMQ',
@@ -100,7 +100,7 @@ export class Skills {
           proficiency: 'Proficient',
           years: '2+ Years',
           usageDescription: 'Managed multi-module project POMs, dependency scopes, plugins, and clean production build artifacts.',
-          linkedProjects: ['JobOptima', 'Enterprise CRM (MySaleza)', 'Pico United']
+          linkedProjects: ['JobOptima', 'Enterprise CRM (MySaleza)', 'UnitedCloths']
         }
       ]
     },
@@ -116,7 +116,15 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Built modern SPAs using standalone components, Angular routing, view encapsulation, and signals.',
-          linkedProjects: ['JobOptima', 'MyShop & Urban Bloom', 'Surendar Portfolio']
+          linkedProjects: ['JobOptima', 'MyShop POS', 'Urbanbloom', 'Surendar Portfolio']
+        },
+        {
+          name: 'React 19 & Tailwind CSS v4',
+          tag: 'Modern UI',
+          proficiency: 'Advanced',
+          years: '2+ Years',
+          usageDescription: 'Architected high-performance SPAs using React 19, Vite 6, Framer Motion, and Tailwind CSS v4 design tokens.',
+          linkedProjects: ['OBN Creative Platform', 'Surendar Portfolio']
         },
         {
           name: 'TypeScript',
@@ -124,7 +132,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Utilized strict typing, generic interfaces, type guards, and enums across all frontend data contracts.',
-          linkedProjects: ['JobOptima', 'MyShop & Urban Bloom']
+          linkedProjects: ['OBN Creative Platform', 'JobOptima', 'MyShop POS', 'Urbanbloom']
         },
         {
           name: 'RxJS & Observables',
@@ -132,7 +140,7 @@ export class Skills {
           proficiency: 'Proficient',
           years: '2+ Years',
           usageDescription: 'Handled asynchronous event streams, pipe operators (switchMap, debounceTime), and HTTP subscriptions.',
-          linkedProjects: ['JobOptima', 'MyShop & Urban Bloom']
+          linkedProjects: ['JobOptima', 'MyShop POS', 'Urbanbloom']
         },
         {
           name: 'Reactive Forms',
@@ -140,7 +148,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Engineered dynamic multi-step forms with custom asynchronous validators and real-time sanitization.',
-          linkedProjects: ['JobOptima', 'MyShop & Urban Bloom']
+          linkedProjects: ['JobOptima', 'MyShop POS', 'Urbanbloom']
         },
         {
           name: 'SCSS & Design Tokens',
@@ -148,7 +156,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Structured maintainable SCSS variables, responsive mixins, and design tokens for clean UI consistency.',
-          linkedProjects: ['MyShop & Urban Bloom', 'Surendar Portfolio']
+          linkedProjects: ['MyShop POS', 'Urbanbloom', 'Surendar Portfolio']
         },
         {
           name: 'Responsive Layouts',
@@ -156,7 +164,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Engineered fluid responsive layouts with zero horizontal scroll across mobile, tablet, and ultra-wide screens.',
-          linkedProjects: ['MyShop & Urban Bloom', 'JobOptima']
+          linkedProjects: ['MyShop POS', 'Urbanbloom', 'JobOptima']
         },
         {
           name: 'Bootstrap 5',
@@ -164,7 +172,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Leveraged 12-column flexbox grid, utilities, modal dialogs, and responsive navigation components.',
-          linkedProjects: ['JobOptima', 'MyShop & Urban Bloom']
+          linkedProjects: ['JobOptima', 'MyShop POS', 'Urbanbloom']
         },
         {
           name: 'HTML5 Semantic',
@@ -172,7 +180,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '3+ Years',
           usageDescription: 'Authored semantic accessible DOM structures with proper ARIA attributes, landmarks, and SEO metadata.',
-          linkedProjects: ['MyShop & Urban Bloom', 'JobOptima']
+          linkedProjects: ['MyShop POS', 'Urbanbloom', 'JobOptima']
         }
       ]
     },
@@ -188,7 +196,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Primary production RDBMS: designed schema normalization, foreign keys, and high-concurrency InnoDB engines.',
-          linkedProjects: ['JobOptima', 'Enterprise CRM (MySaleza)', 'Pico United']
+          linkedProjects: ['JobOptima', 'Enterprise CRM (MySaleza)', 'UnitedCloths']
         },
         {
           name: 'MySQL',
@@ -260,7 +268,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Created multi-stage Dockerfiles, Docker Compose service meshes, volume mounts, and bridge networks.',
-          linkedProjects: ['Pico United', 'Surendar VPS Deployments']
+          linkedProjects: ['UnitedCloths', 'Surendar VPS Deployments']
         },
         {
           name: 'Linux VPS (Ubuntu)',
@@ -268,7 +276,7 @@ export class Skills {
           proficiency: 'Advanced',
           years: '2+ Years',
           usageDescription: 'Managed production Ubuntu VPS hosts: user permissions, systemd services, firewall (UFW), and swap memory.',
-          linkedProjects: ['Pico United', 'Client VPS Hosts']
+          linkedProjects: ['UnitedCloths', 'Client VPS Hosts']
         },
         {
           name: 'Nginx Reverse Proxy',
@@ -276,7 +284,7 @@ export class Skills {
           proficiency: 'Proficient',
           years: '2+ Years',
           usageDescription: 'Configured reverse proxy blocks, upstream load balances, SSL/TLS termination, and gzip compression.',
-          linkedProjects: ['Pico United']
+          linkedProjects: ['UnitedCloths']
         },
         {
           name: 'HestiaCP Panel',
@@ -300,7 +308,7 @@ export class Skills {
           proficiency: 'Proficient',
           years: '2+ Years',
           usageDescription: 'Installed and configured Let’s Encrypt automated Certbot SSL renewals for secure HTTPS traffic.',
-          linkedProjects: ['Pico United', 'Production VPS']
+          linkedProjects: ['UnitedCloths', 'Production VPS']
         },
         {
           name: 'SSH & Bash',
@@ -308,7 +316,7 @@ export class Skills {
           proficiency: 'Proficient',
           years: '2+ Years',
           usageDescription: 'Authored shell scripts for automated database backups, log rotation, and server health monitoring.',
-          linkedProjects: ['Pico United']
+          linkedProjects: ['UnitedCloths']
         },
         {
           name: 'AWS EC2 Deployment',

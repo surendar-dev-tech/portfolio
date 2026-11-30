@@ -415,3 +415,96 @@ h1, h2, h3, h4, h5, h6 {
   background-color: #1F2630 !important;
   color: #9BA7B4 !important;
 }
+
+/* ==========================================================================
+   Hero Portrait Round Avatar (Global Guarantee)
+   ========================================================================== */
+.portrait-avatar-container {
+  position: relative !important;
+  width: 270px !important;
+  height: 270px !important;
+  margin: 10px auto 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.portrait-img-frame {
+  width: 270px !important;
+  height: 270px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  border: 3px solid #262D36 !important;
+  box-shadow: 0 0 0 5px #1F2630, 0 16px 36px rgba(0, 0, 0, 0.45) !important;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+  position: relative !important;
+  background-color: #1F2630 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.portrait-wrapper:hover .portrait-img-frame {
+  transform: scale(1.02) !important;
+  border-color: #4FD1C5 !important;
+  box-shadow: 0 0 0 5px rgba(79, 209, 197, 0.25), 0 20px 40px rgba(0, 0, 0, 0.55) !important;
+}
+
+.portrait-img {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  object-position: center 25% !important;
+  border-radius: 50% !important;
+  transform: scale(1.12) !important;
+  display: block !important;
+}
+
+@media (max-width: 768px) {
+  .apple-input,
+  input.project-search-input,
+  input.skills-search-input,
+  input,
+  textarea,
+  select {
+    font-size: 16px !important; /* Prevents unwanted iOS Safari viewport auto-zoom */
+  }
+}
+
+@media (max-width: 576px) {
+  .portrait-avatar-container {
+    width: 210px !important;
+    height: 210px !important;
+    margin: 6px auto 14px !important;
+  }
+
+  .portrait-img-frame {
+    width: 210px !important;
+    height: 210px !important;
+  }
+
+  .section-headline {
+    font-size: clamp(1.8rem, 6.5vw, 2.3rem) !important;
+  }
+
+  .section-subtext {
+    font-size: 0.95rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  .apple-card {
+    padding: 1.25rem 1rem;
+    border-radius: 12px;
+  }
+
+  .toast-notice {
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+    font-size: 0.8rem;
+    padding: 10px 14px;
+    justify-content: center;
+  }
+}
+

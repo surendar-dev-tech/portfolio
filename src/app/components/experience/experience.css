@@ -135,3 +135,73 @@
 .border-subtle {
   border-color: #262D36 !important;
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timeline-filter-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start !important;
+    padding: 6px !important;
+    border-radius: 12px !important;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .timeline-filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .timeline-tab-pill {
+    flex: 0 0 auto;
+    font-size: 0.8rem;
+    padding: 7px 14px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 576px) {
+  .apple-experience-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .timeline-card {
+    padding: 1.25rem 1rem !important;
+    border-radius: 10px;
+  }
+
+  .role-title {
+    font-size: 1.2rem !important;
+  }
+
+  .org-name {
+    font-size: 0.95rem !important;
+  }
+
+  .timeline-summary-text {
+    font-size: 0.9rem !important;
+    line-height: 1.5;
+  }
+
+  .metric-mini-card {
+    padding: 8px 6px !important;
+  }
+
+  .metric-value {
+    font-size: 1.1rem !important;
+  }
+
+  .metric-label {
+    font-size: 0.65rem !important;
+  }
+
+  .timeline-bullet-text {
+    font-size: 0.85rem !important;
+    line-height: 1.5;
+  }
+}

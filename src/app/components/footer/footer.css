@@ -65,3 +65,29 @@
 .border-subtle {
   border-color: #262D36 !important;
 }
+
+/* Responsive */
+@media (max-width: 991px) {
+  .apple-footer {
+    text-align: center;
+  }
+  .brand-monogram {
+    margin: 0 auto;
+  }
+  .col-lg-5 .d-flex {
+    justify-content: center;
+  }
+  .col-lg-4 .d-flex {
+    justify-content: center;
+  }
+  .col-lg-3 .d-flex {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .apple-footer {
+    padding-top: 36px !important;
+    padding-bottom: 36px !important;
+  }
+}

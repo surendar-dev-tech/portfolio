@@ -15,7 +15,7 @@ export interface ProjectShowcase {
   summary: string;
   highlights: string[];
   techStack: string[];
-  repoUrl: string;
+  repoUrl?: string;
   liveUrl?: string;
   endpoints: { method: string; path: string; desc: string; sampleResponse?: string }[];
   challenges: string;
@@ -44,20 +44,20 @@ export class Projects {
       id: 'joboptima',
       num: '01',
       title: 'JobOptima',
-      subtitle: 'Career Transition & Recruitment Platform',
+      subtitle: 'Smart Job Search & Career Recruitment Platform',
       category: 'fullstack',
       categoryLabel: 'Full-Stack',
       role: 'Full-Stack Software Engineer',
       architecture: 'Angular 20 Standalone + Spring Boot 3 + MariaDB',
-      image: 'Job Transition Assistant.png',
-      summary: 'Enterprise career recruitment platform bridging candidates with hiring employers through isolated role-based portals and automated application tracking.',
+      image: 'joboptima.jpg',
+      liveUrl: 'https://joboptima.com/#/',
+      summary: 'Enterprise job recruitment platform connecting job seekers with leading companies across 5 Lakh+ active job opportunities, featuring role-based candidate & employer portals.',
       highlights: [
-        'Spring Security 6 with stateless JWT session management and RBAC',
-        'Sub-100ms talent matching queries with indexed MariaDB schemas',
-        'Multi-step reactive forms with dynamic resume upload validation'
+        'Spring Security 6 with stateless JWT authentication and role-based access control (RBAC)',
+        'Sub-100ms talent matching queries powered by composite indexed MariaDB schemas',
+        'Streamlined candidate application workflows with multi-category job exploration'
       ],
       techStack: ['Angular 20', 'Spring Boot 3', 'Spring Security', 'MariaDB', 'JWT', 'REST APIs'],
-      repoUrl: 'https://github.com/surendar-dev-tech',
       endpoints: [
         {
           method: 'POST',
@@ -68,14 +68,14 @@ export class Projects {
         {
           method: 'GET',
           path: '/api/v1/jobs/search',
-          desc: 'Filtered query matching titles and skills with composite MariaDB indexes',
-          sampleResponse: '{\n  "totalElements": 24,\n  "page": 0,\n  "jobs": [\n    { "title": "Java Engineer", "match": "96%" }\n  ]\n}'
+          desc: 'Filtered query matching titles and skills across 5 Lakh+ job postings',
+          sampleResponse: '{\n  "totalElements": 524000,\n  "page": 0,\n  "jobs": [\n    { "title": "Java Full Stack Developer", "location": "Coimbatore / Remote", "type": "Full Time" }\n  ]\n}'
         },
         {
           method: 'POST',
           path: '/api/v1/applications/apply',
           desc: 'Multi-part candidate resume submission with file format validation',
-          sampleResponse: '{\n  "applicationId": "APP-2025-09",\n  "status": "UNDER_REVIEW"\n}'
+          sampleResponse: '{\n  "applicationId": "APP-2025-09",\n  "status": "APPLIED"\n}'
         }
       ],
       challenges: 'Designed fine-grained Spring Security MethodSecurity (@PreAuthorize) so employers only access candidate data submitted to their specific job requisitions.',
@@ -86,8 +86,164 @@ export class Projects {
       ]
     },
     {
-      id: 'mysaleza',
+      id: 'obn',
       num: '02',
+      title: 'OBN Creative Platform',
+      subtitle: 'Branding, Digital Experiences & Enterprise Technology',
+      category: 'fullstack',
+      categoryLabel: 'Full-Stack & Cloud',
+      role: 'Lead Full-Stack Software Engineer',
+      architecture: 'React 19 + Tailwind CSS v4 + TypeScript + Hostinger PHP Mailer API',
+      image: 'obn-creative.jpg',
+      liveUrl: 'https://obn.org.in/',
+      summary: 'Corporate digital agency platform presenting 3 core divisions (Branding, Technology, Studio). Features interactive service selectors, dynamic consultation & live demo request modals, real-time background PHP mailer integration, and seamless SPA routing.',
+      highlights: [
+        'Built with React 19, Vite 6, and Tailwind CSS v4 using high-contrast design tokens',
+        'Native background PHP Mailer API (/api/contact.php) with instant email dispatch to info@obn.org.in',
+        'Apache .htaccess SPA rewrite rules eliminating 404 refresh errors and optimizing browser caching'
+      ],
+      techStack: ['React 19', 'Tailwind CSS v4', 'TypeScript', 'Vite 6', 'Motion (Framer)', 'PHP Mailer', 'Hostinger'],
+      endpoints: [
+        {
+          method: 'POST',
+          path: '/api/contact.php',
+          desc: 'Dispatches consultation, quote, and live demo requests directly via server mail',
+          sampleResponse: '{\n  "success": true,\n  "message": "Consultation request sent successfully to info@obn.org.in."\n}'
+        },
+        {
+          method: 'GET',
+          path: '/sitemap.xml',
+          desc: 'Automated SEO crawler index mapping all corporate divisions, services, and products',
+          sampleResponse: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">...'
+        }
+      ],
+      challenges: 'Resolved single-page application refresh 404 routing on Apache/LiteSpeed web servers via custom mod_rewrite rules, alongside WCAG AAA color contrast compliance.',
+      archDetails: [
+        { layer: 'Frontend Tier', detail: 'React 19 Single Page Application with Framer Motion, glassmorphism, and responsive orbit animations' },
+        { layer: 'API & Mailer', detail: 'Lightweight PHP REST endpoint handling JSON payloads with server-side validation and MIME formatting' },
+        { layer: 'Production Hosting', detail: 'Hostinger Cloud with Apache mod_rewrite for SPA deep links and mod_expires static caching' }
+      ]
+    },
+    {
+      id: 'unitedcloths',
+      num: '03',
+      title: 'UnitedCloths',
+      subtitle: 'Custom Corporate Apparel & Bulk Clothing Manufacturer',
+      category: 'microservices',
+      categoryLabel: 'Microservices & VPS',
+      role: 'Full-Stack Software Engineer & DevOps',
+      architecture: 'Angular Standalone + Spring Boot Microservices + Linux VPS',
+      image: 'unitedcloths.jpg',
+      liveUrl: 'https://unitedcloths.com/',
+      summary: 'High-volume custom clothing and corporate apparel manufacturing portal engineered for Indian and international enterprises. Features custom quote calculators, bulk order pipelines, pantone shade matching, and in-house manufacturing status tracking.',
+      highlights: [
+        'Automated B2B bulk quotation engine for custom corporate t-shirts, polos & uniforms',
+        'Containerized microservices architecture handling inquiries, artwork, and tracking',
+        'High-availability Linux VPS deployment with Nginx reverse proxy and Let\'s Encrypt SSL'
+      ],
+      techStack: ['Angular', 'Spring Boot 3', 'Microservices', 'Linux VPS', 'Docker', 'Nginx', 'MariaDB'],
+      endpoints: [
+        {
+          method: 'POST',
+          path: '/api/v1/quotes/custom-inquiry',
+          desc: 'Processes custom garment requirements, fabric GSM, and quantity tiers',
+          sampleResponse: '{\n  "inquiryId": "UC-2025-881",\n  "company": "Enterprise Tech",\n  "fabric": "Bio-Washed Cotton",\n  "status": "PROCESSING"\n}'
+        },
+        {
+          method: 'GET',
+          path: '/api/v1/products/fabric-catalog',
+          desc: 'Lists corporate apparel catalog: Polos, Round Necks, Uniforms, and Pantone Shades',
+          sampleResponse: '{\n  "categories": ["Polo T-Shirts", "Corporate Uniforms"],\n  "activeClients": "1000+"\n}'
+        }
+      ],
+      challenges: 'Designed resilient high-availability microservices architecture with automated cron backups and SSL reverse proxy to handle high-traffic bulk corporate campaign inquiries.',
+      archDetails: [
+        { layer: 'Frontend Tier', detail: 'Angular Standalone SPA with interactive quote builder and responsive corporate showcase' },
+        { layer: 'Microservices', detail: 'Spring Boot REST microservices handling catalog, inquiries, and CRM lead integration' },
+        { layer: 'Infrastructure', detail: 'Ubuntu Linux VPS with Dockerized containers, Nginx reverse proxy, and Let\'s Encrypt SSL' }
+      ]
+    },
+    {
+      id: 'urbanbloom',
+      num: '04',
+      title: 'Urbanbloom',
+      subtitle: 'Premium Custom Merchandise & Branded Apparel',
+      category: 'fullstack',
+      categoryLabel: 'Full-Stack',
+      role: 'Full-Stack Architect',
+      architecture: 'Angular SPA + Spring Boot REST APIs',
+      image: 'urbanbloom.jpg',
+      liveUrl: 'https://urban.obn.org.in/',
+      summary: 'Custom corporate merchandise and apparel manufacturing platform enabling businesses to design, quote, and order custom polos, t-shirts, and team wear with fast pan-India delivery.',
+      highlights: [
+        'Interactive online apparel designer and logo placement preview',
+        'Dynamic wholesale tier pricing with low MOQ starting at only 5 pcs',
+        'Real-time order shipment tracking and digital quote generation'
+      ],
+      techStack: ['Angular', 'Spring Boot', 'SCSS Tokens', 'Custom Merchandise', 'REST APIs'],
+      endpoints: [
+        {
+          method: 'POST',
+          path: '/api/v1/apparel/quote',
+          desc: 'Calculates dynamic bulk pricing based on fabric GSM, print type, and quantity',
+          sampleResponse: '{\n  "product": "Corporate Polo",\n  "moq": 5,\n  "unitPrice": 420.00,\n  "delivery": "Pan India"\n}'
+        },
+        {
+          method: 'GET',
+          path: '/api/v1/shipments/track',
+          desc: 'Provides real-time dispatch and logistics status for apparel orders',
+          sampleResponse: '{\n  "status": "DISPATCHED",\n  "eta": "3 Business Days"\n}'
+        }
+      ],
+      challenges: 'Created an intuitive custom apparel ordering flow and real-time wholesale pricing matrix optimized for seamless mobile and desktop conversion.',
+      archDetails: [
+        { layer: 'UI Architecture', detail: 'Angular Standalone structure with responsive product showcase and custom design controls' },
+        { layer: 'Pricing Engine', detail: 'Dynamic volume discount matrix calculation with instant quote generation' },
+        { layer: 'Backend Service', detail: 'Spring Boot REST APIs managing catalog taxonomies, quotes, and order workflows' }
+      ]
+    },
+    {
+      id: 'myshop',
+      num: '05',
+      title: 'MyShop POS',
+      subtitle: 'Retail Store Management & Point-of-Sale System',
+      category: 'fullstack',
+      categoryLabel: 'Full-Stack',
+      role: 'Full-Stack Software Engineer',
+      architecture: 'Angular Standalone + Spring Boot REST APIs',
+      image: 'myshop-pos.jpg',
+      liveUrl: 'https://invenza-app.netlify.app/home',
+      summary: 'All-in-one store management and POS platform designed for modern retailers. Features fast barcode billing, offline transaction capability, thermal printer receipts, and real-time inventory analytics.',
+      highlights: [
+        'High-speed POS checkout terminal with offline transaction mode',
+        'Thermal receipt printer integration and instant SKU barcode lookup',
+        'Complete retail inventory tracking, customer credits, and sales analytics'
+      ],
+      techStack: ['Angular', 'Spring Boot', 'REST APIs', 'Thermal Printer Ready', 'Offline-First'],
+      endpoints: [
+        {
+          method: 'POST',
+          path: '/api/v1/pos/billing/generate',
+          desc: 'Generates retail invoice and updates stock levels in real time',
+          sampleResponse: '{\n  "billNo": "BILL-042",\n  "total": 1095.00,\n  "mode": "CASH",\n  "status": "PAID"\n}'
+        },
+        {
+          method: 'GET',
+          path: '/api/v1/pos/inventory/stock',
+          desc: 'Fetches real-time retail SKU catalog and low stock alerts',
+          sampleResponse: '{\n  "totalSKUs": 1420,\n  "lowStockAlerts": 3\n}'
+        }
+      ],
+      challenges: 'Engineered sub-second cashier billing workflows with offline local caching to ensure zero store downtime during internet disconnects.',
+      archDetails: [
+        { layer: 'Frontend POS', detail: 'Angular responsive terminal with fast keyboard shortcuts and ESC/POS thermal printing' },
+        { layer: 'Offline Sync', detail: 'Local caching of bills with background synchronization to server upon reconnect' },
+        { layer: 'Backend Service', detail: 'Spring Boot REST microservices handling inventory and payment ledgering' }
+      ]
+    },
+    {
+      id: 'mysaleza',
+      num: '06',
       title: 'Enterprise CRM Platform (MySaleza)',
       subtitle: 'Sales Order Automation & Dynamic Payment Links',
       category: 'enterprise',
@@ -102,7 +258,6 @@ export class Projects {
         'Optimized JPA/Hibernate queries reducing database latency by 45%'
       ],
       techStack: ['Spring Boot', 'Microservices', 'RabbitMQ', 'MariaDB', 'Payment Webhooks', 'JPA/Hibernate'],
-      repoUrl: 'https://github.com/surendar-dev-tech',
       endpoints: [
         {
           method: 'POST',
@@ -131,90 +286,49 @@ export class Projects {
       ]
     },
     {
-      id: 'myshop',
-      num: '03',
-      title: 'MyShop & Urban Bloom',
-      subtitle: 'B2B Wholesale Apparel E-Commerce Platform',
+      id: 'job-transition',
+      num: '07',
+      title: 'Job Transition Assistant',
+      subtitle: 'Career Guidance & Skill-Gap Analysis Platform',
       category: 'fullstack',
       categoryLabel: 'Full-Stack',
-      role: 'Full-Stack Architect',
-      architecture: 'Angular 20 SPA + Spring Boot REST APIs',
-      image: 'Myshop.png',
-      summary: 'High-conversion B2B wholesale platform for apparel manufacturers, featuring real-time bulk tier pricing calculations and direct catalogue requests.',
+      role: 'Full-Stack Software Engineer',
+      architecture: 'Angular + Spring Boot + AI Integration',
+      image: 'Job Transition Assistant.png',
+      summary: 'Career pivot and advisory platform empowering professionals with automated skill-gap analysis, target career roadmap matching, and resume keyword alignment.',
       highlights: [
-        'Dynamic volume discount engine for wholesale bulk tiers',
-        'Responsive mobile drawer and touch-friendly controls',
-        'Integrated catalogue request modal connected to Spring Boot REST'
+        'Skill-gap analysis engine mapping competencies to target industry roles',
+        'Automated resume optimization and industry keyword matching algorithms',
+        'Interactive transition milestones tracker with personalized learning roadmaps'
       ],
-      techStack: ['Angular 20', 'Spring Boot', 'SCSS Tokens', 'Reactive Forms', 'REST APIs'],
-      repoUrl: 'https://github.com/surendar-dev-tech',
-      liveUrl: 'https://invenza-app.netlify.app',
+      techStack: ['Angular', 'Spring Boot', 'REST APIs', 'MariaDB', 'RxJS'],
       endpoints: [
         {
           method: 'POST',
-          path: '/api/v1/enquiries/quote',
-          desc: 'Calculates dynamic volume discount tiers in real-time based on quantity',
-          sampleResponse: '{\n  "sku": "UB-OVERSIZE-240",\n  "tierApplied": "Tier 3 (200-500 pcs)",\n  "netUnitPrice": 285.00\n}'
+          path: '/api/v1/transition/analyze-gap',
+          desc: 'Evaluates candidate skills against target career role benchmarks',
+          sampleResponse: '{\n  "targetRole": "Cloud Architect",\n  "matchScore": "82%",\n  "recommendedSkills": ["Terraform", "AWS EKS"]\n}'
         },
         {
           method: 'POST',
-          path: '/api/v1/catalogue/request',
-          desc: 'Triggers instant digital wholesale lookbook PDF dispatch to buyer email',
-          sampleResponse: '{\n  "dispatched": true,\n  "recipient": "buyer@apparel.com"\n}'
-        },
-        {
-          method: 'GET',
-          path: '/api/v1/products/categories',
-          desc: 'Fetches apparel taxonomies: Oversized T-Shirts, Polos, Custom Branding',
-          sampleResponse: '[\n  { "name": "Oversized", "gsm": [220, 240] },\n  { "name": "Polo", "fabric": "Matty Cotton" }\n]'
+          path: '/api/v1/resume/optimize',
+          desc: 'Extracts resume text and generates keyword alignment recommendations',
+          sampleResponse: '{\n  "optimizedScore": "94/100",\n  "suggestedKeywords": ["Microservices", "Event-Driven"]\n}'
         }
       ],
-      challenges: 'Engineered an interactive reactive pricing matrix that dynamically calculates wholesale discount rates with zero horizontal overflow on mobile viewports.',
+      challenges: 'Developed dynamic multi-criteria skill matching heuristics to calculate realistic career pivot feasibility scores in real time.',
       archDetails: [
-        { layer: 'UI Architecture', detail: 'Angular Standalone structure with modular feature components and SCSS tokens' },
-        { layer: 'State & Cache', detail: 'In-memory client caching of category taxonomies to prevent repeated REST calls' },
-        { layer: 'Backend Service', detail: 'Spring Boot REST controller with Jakarta validation on all quote payloads' }
-      ]
-    },
-    {
-      id: 'pico-united',
-      num: '04',
-      title: 'Pico United',
-      subtitle: 'Dockerized Microservices on Production Linux VPS',
-      category: 'microservices',
-      categoryLabel: 'Microservices',
-      role: 'Backend & DevOps Engineer',
-      architecture: 'Docker Multi-Stage + Nginx Proxy + Linux VPS',
-      summary: 'Containerized microservices deployed on an independent Ubuntu Linux VPS behind an Nginx reverse proxy gateway with automated SSL.',
-      highlights: [
-        'Minimal multi-stage Dockerfiles reducing image footprint by 65%',
-        'Nginx reverse proxy with SSL termination and gzip compression',
-        'Automated shell scripts for zero-downtime updates'
-      ],
-      techStack: ['Docker Engine', 'Linux VPS', 'Nginx', 'Spring Boot 3', 'MariaDB', 'Bash'],
-      repoUrl: 'https://github.com/surendar-dev-tech',
-      endpoints: [
-        {
-          method: 'GET',
-          path: '/api/v1/health',
-          desc: 'Microservice node health probe reporting JVM heap, CPU, and DB status',
-          sampleResponse: '{\n  "status": "UP",\n  "diskSpace": "18.2GB Free",\n  "jvmHeap": "184MB / 512MB"\n}'
-        },
-        {
-          method: 'POST',
-          path: '/api/v1/services/orchestrate',
-          desc: 'Isolated bridge container routing and health monitoring triggers',
-          sampleResponse: '{\n  "containersHealthy": 4,\n  "network": "pico-internal-bridge"\n}'
-        }
-      ],
-      challenges: 'Configured Docker volume persistence, automated cron database dumps, and Nginx rate limiting to ensure uninterrupted service availability on a self-hosted VPS.',
-      archDetails: [
-        { layer: 'Docker Optimization', detail: 'Multi-stage builds using Eclipse Temurin JRE 17 reducing images from 450MB to 160MB' },
-        { layer: 'Reverse Proxy', detail: 'Nginx SSL termination with HTTP/2 and gzip compression on all JSON responses' },
-        { layer: 'Cron Automation', detail: 'Automated nightly mysqldump scripts with 14-day retention cycle' }
+        { layer: 'Frontend Tier', detail: 'Angular Reactive Forms with responsive milestone visualization and PDF report generation' },
+        { layer: 'Analysis Engine', detail: 'Spring Boot domain service evaluating skill taxonomies with matrix scoring' },
+        { layer: 'Storage', detail: 'MariaDB normalized tables storing career progression roadmaps and profile snapshots' }
       ]
     }
   ];
+
+  getCategoryCount(category: string): number {
+    if (category === 'all') return this.projects.length;
+    return this.projects.filter(p => p.category === category).length;
+  }
 
   get filteredProjects(): ProjectShowcase[] {
     return this.projects.filter(p => {
